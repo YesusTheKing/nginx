@@ -1,0 +1,44 @@
+version: '3'
+
+services:
+  app1:
+    build: .
+    environment:
+      - APP_NAME=App1
+    networks:
+      - nodejsnetwork
+    # ports: ["3001:3000"] # Optional: Only keep if you want to access app1 directly
+
+  app2:
+    build: .
+    environment:
+      - APP_NAME=App2
+    networks:
+      - nodejsnetwork
+
+  app3:
+    build: .
+    environment:
+      - APP_NAME=App3
+    networks:
+      - nodejsnetwork
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "8090:80" 
+      - "443:443" # Access via localhost:8090 on your browser
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro  # Mount the certs folder
+    networks:
+      - nodejsnetwork
+    depends_on:
+      - app1
+      - app2
+      - app3
+
+networks:
+  nodejsnetwork:
+    driver: bridge

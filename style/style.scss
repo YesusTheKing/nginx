@@ -1,0 +1,382 @@
+// Variables
+$primary: #4361ee;
+$secondary: #3a0ca3;
+$accent: #f72585;
+$light: #f8f9fa;
+$dark: #212529;
+$gray: #6c757d;
+$success: #4cc9f0;
+$warning: #f8961e;
+$danger: #ef233c;
+
+$shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+$radius: 12px;
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-header($color1, $color2) {
+  background: linear-gradient(45deg, $color1, $color2);
+}
+
+// Reset and Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: $dark;
+  background-color: #f5f7ff;
+  padding-bottom: 40px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+// Header Styles
+header {
+  background: linear-gradient(135deg, $primary, $secondary);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  border-radius: 0 0 30px 30px;
+  margin-bottom: 3rem;
+  box-shadow: $shadow;
+  
+  .logo {
+    @include flex-center;
+    margin-bottom: 1rem;
+    
+    .logo-icon {
+      font-size: 2.5rem;
+      margin-right: 10px;
+      color: $accent;
+    }
+    
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+    }
+  }
+  
+  .tagline {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+  }
+  
+  .search-box {
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    
+    input {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: $shadow;
+      padding-left: 50px;
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// Main Content
+.intro {
+  text-align: center;
+  margin-bottom: 3rem;
+  
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: $secondary;
+  }
+  
+  p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: $gray;
+    font-size: 1.1rem;
+  }
+}
+
+// Categories Grid
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 3rem;
+}
+
+// Category Card
+.category-card {
+  background: white;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+  transition: $transition;
+  position: relative;
+  height: 100%;
+  
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-header {
+    height: 180px;
+    @include flex-center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    
+    .card-icon {
+      font-size: 4rem;
+      z-index: 2;
+      position: relative;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+  
+  .card-content {
+    padding: 25px;
+    
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: $dark;
+    }
+    
+    p {
+      color: $gray;
+      margin-bottom: 20px;
+    }
+  }
+  
+  .card-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+      .stat-value {
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+      
+      .stat-label {
+        color: $gray;
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-block;
+  background: $primary;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: $transition;
+  border: 2px solid $primary;
+  text-align: center;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+  
+  &:hover {
+    background: transparent;
+    color: $primary;
+  }
+  
+  &-featured {
+    background: $accent;
+    border-color: $accent;
+    
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+
+// Category-specific colors
+.category-games .card-header {
+  @include card-header(#ff6b6b, #ff8e53);
+}
+
+.category-sports .card-header {
+  @include card-header(#4ecdc4, #44a08d);
+}
+
+.category-tech .card-header {
+  @include card-header($primary, $secondary);
+}
+
+.category-creative .card-header {
+  @include card-header(#9d4edd, #560bad);
+}
+
+.category-business .card-header {
+  @include card-header(#f8961e, #f3722c);
+}
+
+.category-education .card-header {
+  @include card-header(#43e97b, #38f9d7);
+}
+
+.category-health .card-header {
+  @include card-header(#ff595e, #ffca3a);
+}
+
+.category-hospitality .card-header {
+  @include card-header(#8ac926, #1982c4);
+}
+
+// Featured Section
+.featured-section {
+  background: white;
+  border-radius: $radius;
+  padding: 30px;
+  box-shadow: $shadow;
+  margin-bottom: 3rem;
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: $secondary;
+  }
+  
+  .featured-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  
+  .featured-image {
+    flex: 1;
+    min-width: 300px;
+    border-radius: $radius;
+    overflow: hidden;
+    box-shadow: $shadow;
+    
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+  
+  .featured-text {
+    flex: 1;
+    min-width: 300px;
+    
+    h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: $dark;
+    }
+    
+    p {
+      margin-bottom: 1.5rem;
+      color: $gray;
+    }
+  }
+}
+
+// Footer
+footer {
+  text-align: center;
+  color: $gray;
+  font-size: 0.9rem;
+  padding-top: 2rem;
+  border-top: 1px solid #eee;
+  
+  .heart-icon {
+    color: $accent;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .logo h1 {
+    font-size: 2rem;
+  }
+  
+  .intro h2 {
+    font-size: 1.8rem;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  
+  .featured-content {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo h1 {
+    font-size: 1.7rem;
+  }
+  
+  .tagline {
+    font-size: 1rem;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-header {
+    height: 150px;
+    
+    .card-icon {
+      font-size: 3rem;
+    }
+  }
+}
